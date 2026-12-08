@@ -1,0 +1,24 @@
+# Disable MultiViews so extensionless /api/<group>/<action> URLs are not
+# content-negotiated straight to api/<group>/<action>.php (which would bypass
+# index.php and skip .env / CORS / helper bootstrap).
+Options -MultiViews -Indexes
+
+<FilesMatch "^(?:\.env(?:\.|$)|\.user\.ini$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule php_module>
+    php_value upload_max_filesize 50M
+    php_value post_max_size 54M
+</IfModule>
+
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Always route API calls through the front controller.
+RewriteRule ^api/ index.php [QSA,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

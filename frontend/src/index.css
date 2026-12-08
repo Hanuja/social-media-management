@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', 'Noto Sans Tamil', 'Noto Sans Sinhala', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Clean Light Blue + White Enterprise Palette */
+  --color-navy-50:  #EFF6FF;
+  --color-navy-100: #DBEAFE;
+  --color-navy-200: #BFDBFE;
+  --color-navy-300: #93C5FD;
+  --color-navy-400: #60A5FA;
+  --color-navy-500: #2563EB;
+  --color-navy-600: #1D4ED8;
+  --color-navy-700: #1E40AF;
+  --color-navy-800: #1E3A8A;
+  --color-navy-900: #111827;
+  --color-navy:    #2563EB;
+  --color-navy-deep: #111827;
+
+  --color-flag-50:  #ECFEFF;
+  --color-flag-100: #CFFAFE;
+  --color-flag-200: #A5F3FC;
+  --color-flag-300: #67E8F9;
+  --color-flag-400: #22D3EE;
+  --color-flag:     #06B6D4;
+  --color-flag-dark:#0891B2;
+
+  /* Supporting semantic tokens */
+  --color-primary:  #2563EB;
+  --color-active:   #EFF6FF;
+  --color-hover:    #F8FAFC;
+  --color-background: #F8FAFC;
+  --color-surface:  #F8FAFC;
+  --color-light:    #EFF6FF;
+  --color-line:     #E5E7EB;
+  --color-ink-1:    #111827;
+  --color-ink-2:    #6B7280;
+  --color-success:  #16A36A;
+  --color-warning:  #E5A000;
+  --color-danger:   #DC4545;
+
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 14px rgba(17, 24, 39, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(37, 99, 235, 0.08), 0 10px 24px rgba(17, 24, 39, 0.06);
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+body {
+  @apply bg-[#F8FAFC] text-[15px] leading-relaxed text-[#111827] antialiased;
+}
+
+@layer base {
+  h1 {
+    font-size: clamp(1.625rem, 2vw, 1.875rem);
+    line-height: 1.25;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 1.5vw, 1.375rem);
+    line-height: 1.35;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  h3 {
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.4;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  table {
+    font-size: 0.9375rem; /* 15px */
+    line-height: 1.5;
+  }
+
+  thead th {
+    font-size: 0.8125rem; /* 13px */
+    font-weight: 600;
+    color: #6B7280;
+  }
+
+  tbody td {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.5;
+  }
+}
+
+/* Global typography helpers for consistent readability across all admin pages */
+.page-title {
+  font-size: clamp(1.625rem, 2vw, 1.875rem); /* 26px - 30px */
+  line-height: 1.25;
+  font-weight: 700;
+  color: #111827;
+}
+
+.section-heading {
+  font-size: clamp(1.25rem, 1.5vw, 1.375rem); /* 20px - 22px */
+  line-height: 1.35;
+  font-weight: 700;
+  color: #111827;
+}
+
+.card-heading {
+  font-size: clamp(1rem, 1.2vw, 1.125rem); /* 16px - 18px */
+  line-height: 1.4;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Slim, subtle scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

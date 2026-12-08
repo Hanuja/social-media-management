@@ -1,0 +1,1 @@
+import{ay as a}from"./index-a2de4a5a.js";const r={list:e=>a.get("/api/leaders",{params:e}),show:e=>a.get("/api/leaders/show",{params:{id:e}}),create:e=>a.post("/api/leaders",e),update:(e,s)=>a.post("/api/leaders/update",{id:e,...s}),remove:e=>a.post("/api/leaders/delete",{id:e})};export{r as l};
